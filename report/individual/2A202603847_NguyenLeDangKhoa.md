@@ -1,17 +1,13 @@
-# Báo cáo cá nhân · Day26 Release gate — HoVaTen-MSSV
-
-Đổi tên file theo quy tắc `MSSV_HoTen.md`, ví dụ `20241234_NguyenVanAn.md`.
-
-> Mọi nhận định phải dẫn bằng chứng của chính bạn: trace id, version/digest, metric trong report, dòng audit. Không đưa key hay dữ liệu cá nhân thật vào báo cáo.
+# Báo cáo cá nhân · Day26 Release gate — NguyenLeDangKhoa-2A202603847
 
 ## 1. Thông tin
 
-- Họ tên:
-- MSSV (trùng `student.yaml`):
-- Email:
-- Link repository:
+- Họ tên: Nguyễn Lê Đăng Khoa
+- MSSV (trùng `student.yaml`): 2A202603847
+- Email: 26ai.khoanld@vinuni.edu.vn
+- Link repository: https://github.com/S0ra1n0/K5-Track2-DAY26-NguyenLeDangKhoa-2A202603847-LLMOps-AgentOps-Release-Observability
 - Dataset version (in ra khi chạy `eval`):
-- Hệ điều hành / Python:
+- Hệ điều hành / Python: Intel Core i7-11800H (8 nhân, 16 luồng) · Windows 11 · **3.11.9** (Microsoft Store, `py -3.11`)
 
 ## 2. CP1 — Trace agent ADK
 
