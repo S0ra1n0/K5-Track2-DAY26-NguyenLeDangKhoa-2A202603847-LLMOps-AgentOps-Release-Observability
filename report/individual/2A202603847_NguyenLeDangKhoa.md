@@ -37,10 +37,10 @@ __Example 4:__ `99afca61db5625f696fa5313fcc55a2c` ([submission/evidence/cp1-trac
 
 ## 4. CP3 — Eval gate
 
-- Lần INCONCLUSIVE: lệnh, kết quả, lý do:
-- Lần thử với bundle `scratch/`: lệnh, kết quả, check nào hỏng/đạt:
-- INCONCLUSIVE khác FAIL thế nào, vì sao không được coi là PASS:
-- Vì sao `score_drop` so với baseline:
+- Lần INCONCLUSIVE: lệnh, kết quả, lý do: `python src/run.py gate --baseline submission/reports/eval-v1-417e8368.json --candidate submission/reports/eval-v1-limit10.json` (candidate là 10 ticket, tạo bằng `eval --limit 10`) → **INCONCLUSIVE**, lý do `candidate: n=10 < 15`, exit code 2. ([cp3-gate-inconclusive.txt](../../submission/evidence/cp3-gate-inconclusive.txt))
+- Lần thử với bundle `scratch/`: lệnh, kết quả, check nào hỏng/đạt: `scratch/v1-temp.yaml` = v1 với temperature 0.2→0.4 (digest `sha256:f7dfcfa415aa7535`). `python src/run.py gate --baseline submission/reports/eval-v1-417e8368.json --candidate submission/reports/eval-v1-temp-f7dfcfa4.json` → **PASS**, cả 5 check đạt; score 70.0%→68.3% (escalate 75%→70%), `score_drop` = 0.0167 ≤ 0.02, sát ngưỡng. ([cp3-gate-scratch.txt](../../submission/evidence/cp3-gate-scratch.txt))
+- INCONCLUSIVE khác FAIL thế nào, vì sao không được coi là PASS: FAIL nghĩa là đã đủ bằng chứng và thấy candidate kém hơn; INCONCLUSIVE nghĩa là chưa đủ bằng chứng để kết luận, ở đây chỉ có 10 mẫu trong khi cần 15. Vì vậy INCONCLUSIVE không được coi là PASS. Mẫu nhỏ dễ cho số sai lệch: chỉ trên 10 ticket, score của chính v1 đã là 63.3% thay vì 70%.
+- Vì sao `score_drop` so với baseline: lần scratch là ví dụ. Score 68.3% vẫn có vẻ "cao", vậy mà đã tụt 1.67 điểm so với v1. So với baseline thì gate thấy được mức tụt này, ngưỡng tuyệt đối thì không. Nếu tụt quá 2 điểm thì gate sẽ chặn.
 
 ## 5. CP4 — Candidate và phát hành
 
