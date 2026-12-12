@@ -12,6 +12,7 @@
 ## 2. CP1 — Trace agent ADK
 
 - Trace Example 1 (span tool), Example 2 (tên/tag/metadata), Example 3 (span từng agent), Example 4 (score), mỗi trace ghi trace id + ảnh hoặc link:
+
 - Vì sao Example 2 phải dùng `run_async()`:
 
 ## 3. CP2 — Release unit và baseline
