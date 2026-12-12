@@ -6,22 +6,34 @@
 - MSSV (trùng `student.yaml`): 2A202603847
 - Email: 26ai.khoanld@vinuni.edu.vn
 - Link repository: https://github.com/S0ra1n0/K5-Track2-DAY26-NguyenLeDangKhoa-2A202603847-LLMOps-AgentOps-Release-Observability
-- Dataset version (in ra khi chạy `eval`):
+- Dataset version (in ra khi chạy `eval`): `ds-94d18fbfae`
 - Hệ điều hành / Python: Intel Core i7-11800H (8 nhân, 16 luồng) · Windows 11 · **3.11.9** (Microsoft Store, `py -3.11`)
 
 ## 2. CP1 — Trace agent ADK
 
 - Trace Example 1 (span tool), Example 2 (tên/tag/metadata), Example 3 (span từng agent), Example 4 (score), mỗi trace ghi trace id + ảnh hoặc link:
 
-- Vì sao Example 2 phải dùng `run_async()`:
+__Example 1:__ `34170a47425eb8f0e47c687a5a736098` ([submission/evidence/cp1-trace-example1.png](../../submission/evidence/cp1-trace-example1.png))
+
+__Example 2:__ `6c3308fc4f22e4f685f2af57b86990c8` ([submission/evidence/cp1-trace-named-1.png](../../submission/evidence/cp1-trace-named-1.png), [submission/evidence/cp1-trace-named-2.png](../../submission/evidence/cp1-trace-named-2.png))
+
+__Example 3:__ `89e5dfe98516363c7deb5c9e5332f698` ([submission/evidence/cp1-trace-pipeline.png](../../submission/evidence/cp1-trace-pipeline.png))
+
+__Example 4:__ `99afca61db5625f696fa5313fcc55a2c` ([submission/evidence/cp1-trace-score.png](../../submission/evidence/cp1-trace-score.png))
+
+- Vì sao Example 2 phải dùng `run_async()`: `propagate_attributes` gắn tên, tag và metadata vào OpenTelemetry context của thread hoặc task hiện tại. Chỉ span sinh ra trong context đó mới nhận được. `run_async()` chạy agent trong cùng task, nên span của ADK nhận được attributes. `run()` chạy agent ở thread khác, và thread mới bắt đầu với context rỗng, nên attributes bị mất. ADK 2.16 có chép context sang thread để vá, nhưng docstring ghi `run()` chỉ dùng để test. Trace `6c3308fc4f22e4f685f2af57b86990c8` (Example 2, chạy bằng run_async()) có tên hello-agent-request, tag google-adk, cookbook, metadata example: named-trace. [cp1-trace-named-2.png](../../submission/evidence/cp1-trace-named-2.png)
 
 ## 3. CP2 — Release unit và baseline
 
-- Digest của v1:
-- Trường nào nằm trong digest, trường nào không, vì sao:
-- Metric baseline v1 (score và từng field, json_valid, tool_error, p95, cost):
-- Field yếu nhất và 2 trace minh họa (trace id + ticket id + output sai ở đâu):
-- Điều gì xảy ra khi sửa `v1.yaml` sau khi đã đăng ký, và vì sao như vậy là đúng:
+- Digest của v1: `sha256:417e8368e80dc27a` (`release/registry.json`)
+
+- Trường nào nằm trong digest, trường nào không, vì sao: Trong digest: `model`, `params`, `prompt`, `tools`, vì chúng quyết định hành vi. Ngoài digest: `name`, `description`, `commit_message`, vì chỉ là mô tả. (`PINNED_FIELDS` trong `src/lab/bundle.py`)
+
+- Metric baseline v1 (score và từng field, json_valid, tool_error, p95, cost): score 70.0% · cat 95.0% · pri 40.0% · esc 75.0% · json_valid 100% · tool_error 0% · p95 1052.1 ms · cost $0.000063 (`submission/reports/eval-v1-417e8368.json`)
+
+- Field yếu nhất và 2 trace minh họa (trace id + ticket id + output sai ở đâu): priority 40%. Ví dụ T027 `dee1cd89c6fdf445febb04243072a778` (gold P3, output P1) và T021 `107048cdff3c853f906156b20e77ea5e` (gold P1, output P3). So với prompt v1: prompt chỉ liệt kê P1/P2/P3, không có luật khi nào dùng mức nào.
+
+- Điều gì xảy ra khi sửa `v1.yaml` sau khi đã đăng ký, và vì sao như vậy là đúng: temperature 0.2→0.3 làm digest thành `sha256:f749318531a3be89`, khác registry, CLI từ chối chạy. Version bất biến thì rollback mới về đúng thứ đã chạy. ([cp2-edit-v1-after-register.txt](../../submission/evidence/cp2-edit-v1-after-register.txt))
 
 ## 4. CP3 — Eval gate
 

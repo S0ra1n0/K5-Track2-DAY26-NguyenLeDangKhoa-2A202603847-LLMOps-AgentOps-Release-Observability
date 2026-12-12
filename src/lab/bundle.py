@@ -30,7 +30,6 @@ def compute_digest(data: dict) -> str:
     json_string = json.dumps(filtered_data, separators=(',', ':'), sort_keys=True, ensure_ascii=False)
     return "sha256:" + _sha(json_string)[:16]
 
-
 @dataclass
 class Bundle:
     path: Path
