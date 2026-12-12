@@ -1,0 +1,34 @@
+# CP2: thử sửa release/bundles/v1.yaml sau khi đã đăng ký (temperature 0.2 -> 0.3), rồi hoàn tác
+$ git diff release/bundles/v1.yaml
+diff --git a/release/bundles/v1.yaml b/release/bundles/v1.yaml
+index 564f5f0..d36640d 100644
+--- a/release/bundles/v1.yaml
++++ b/release/bundles/v1.yaml
+@@ -3,7 +3,7 @@ description: Trợ lý phân loại ticket vận hành LogiX-VN — bản đang
+ commit_message: v1 baseline production
+ model: logix-mini
+ params:
+-  temperature: 0.2
++  temperature: 0.3
+   max_tokens: 256
+ prompt: |-
+   Bạn là trợ lý vận hành của LogiX-VN. Đọc ticket của khách hàng và trả về một JSON object với các trường:
+
+$ python src/run.py eval --label production --no-trace
+File release/bundles/v1.yaml đã bị sửa sau khi đăng ký: digest sha256:f749318531a3be89 khác sha256:417e8368e80dc27a trong registry. Version là bất biến — hoàn tác thay đổi và tạo bundle mới.
+(exit code 1)
+
+$ python src/run.py status
+production -> v1 sha256:417e8368e80dc27a (release/bundles/v1.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production <- production
+
+# Hoàn tác
+$ git checkout -- release/bundles/v1.yaml && git status --short release/
+(sạch)
+
+$ python -c 'load_bundle(v1).digest'
+sha256:417e8368e80dc27a
+
+$ python src/run.py status
+production -> v1 sha256:417e8368e80dc27a (release/bundles/v1.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production <- production
